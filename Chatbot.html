@@ -1,0 +1,493 @@
+
+<!-- MODERN ENERGY LIMITED - 24/7 AI CUSTOMER SUPPORT -->
+<div id="modern-energy-chatbot">
+  <button id="me-chat-toggle" aria-label="Open customer support chat">
+    <span class="me-chat-icon">✦</span>
+    <span class="me-chat-label">Chat with us</span>
+    <span class="me-online-dot"></span>
+  </button>
+
+  <section id="me-chat-window" aria-label="Modern Energy customer support" hidden>
+    <header class="me-header">
+      <div class="me-brand">
+        <div class="me-logo">ME</div>
+        <div>
+          <strong>MODERN ENERGY LIMITED</strong>
+          <small><span class="me-status-dot"></span> AI Assistant · Online 24/7</small>
+        </div>
+      </div>
+      <button id="me-chat-close" aria-label="Close chat">×</button>
+    </header>
+
+    <div class="me-chat-body">
+      <div class="me-welcome">
+        <div class="me-avatar">ME</div>
+        <div class="me-message">
+          <strong>Welcome to Modern Energy Limited!</strong>
+          <p>Hello! I'm your AI Customer Support Assistant. I'm available 24/7 to help you with our products, solar energy solutions, electrical equipment, inspection and certification services, and quotations.</p>
+          <p>How may I assist you today?</p>
+        </div>
+      </div>
+
+      <div id="me-messages" aria-live="polite"></div>
+
+      <div class="me-quick-actions" id="me-quick-actions">
+        <button data-action="products">🛒 Our Products</button>
+        <button data-action="solar">☀️ Solar Energy Solutions</button>
+        <button data-action="coc">📋 Inspection & CoC Services</button>
+        <button data-action="quote">💼 Request a Quotation</button>
+        <button data-action="human">👨‍💼 Speak to Customer Support</button>
+      </div>
+    </div>
+
+    <form id="me-chat-form">
+      <input id="me-chat-input" type="text"
+        placeholder="Type your message here..." autocomplete="off"
+        aria-label="Type your message" required>
+      <button type="submit" aria-label="Send message">➤</button>
+    </form>
+
+    <footer class="me-footer">
+      MODERN ENERGY LIMITED · Your Trusted Energy Partner
+    </footer>
+  </section>
+</div>
+
+<style>
+#modern-energy-chatbot {
+  --me-navy: #102c46;
+  --me-gold: #d6a12c;
+  --me-green: #16a36a;
+  --me-light: #f3f6fa;
+  font-family: Arial, Helvetica, sans-serif;
+  z-index: 999999;
+  position: relative;
+}
+
+#me-chat-toggle {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  border: 0;
+  border-radius: 50px;
+  padding: 15px 20px;
+  background: var(--me-navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 5px 25px #0003;
+  font-weight: bold;
+  font-size: 14px;
+  z-index: 999999;
+}
+
+.me-chat-icon { color: var(--me-gold); font-size: 22px; }
+.me-online-dot, .me-status-dot {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #27d17f;
+}
+
+#me-chat-window {
+  position: fixed;
+  right: 25px;
+  bottom: 90px;
+  width: 370px;
+  height: min(590px, calc(100vh - 120px));
+  background: white;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px #0003;
+  display: flex;
+  flex-direction: column;
+  z-index: 999999;
+}
+
+#me-chat-window[hidden] { display: none; }
+
+.me-header {
+  background: var(--me-navy);
+  color: white;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.me-brand { display: flex; align-items: center; gap: 11px; }
+.me-logo {
+  background: var(--me-gold);
+  color: var(--me-navy);
+  font-size: 17px;
+  font-weight: 900;
+  border-radius: 9px;
+  padding: 11px;
+}
+.me-brand strong { display: block; font-size: 12px; }
+.me-brand small { display: block; font-size: 11px; margin-top: 5px; color: #d5e5ef; }
+.me-status-dot { margin-right: 5px; }
+
+#me-chat-close {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.me-chat-body {
+  background: var(--me-light);
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.me-welcome {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.me-avatar {
+  background: var(--me-navy);
+  color: var(--me-gold);
+  border-radius: 50%;
+  padding: 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.me-message, .me-bot-message, .me-user-message {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #273747;
+  max-width: 90%;
+  box-shadow: 0 2px 7px #00000008;
+}
+
+.me-message p { margin: 8px 0 0; }
+
+.me-bot-message {
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+
+.me-user-message {
+  background: var(--me-navy);
+  color: white;
+  margin: 10px 0 10px auto;
+  width: fit-content;
+  max-width: 85%;
+  white-space: pre-wrap;
+}
+
+.me-quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.me-quick-actions button {
+  background: white;
+  border: 1px solid #dce4eb;
+  border-radius: 9px;
+  color: var(--me-navy);
+  padding: 11px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.me-quick-actions button:hover {
+  background: #eaf1f7;
+  border-color: var(--me-gold);
+}
+
+#me-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e6eaf0;
+  background: white;
+}
+
+#me-chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #dce4eb;
+  border-radius: 25px;
+  outline: none;
+  font-size: 13px;
+}
+
+#me-chat-input:focus { border-color: var(--me-gold); }
+
+#me-chat-form button {
+  background: var(--me-navy);
+  color: white;
+  border: 0;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.me-footer {
+  background: white;
+  color: #778696;
+  text-align: center;
+  padding: 9px;
+  font-size: 9px;
+  border-top: 1px solid #eee;
+}
+
+@media(max-width: 480px) {
+  #me-chat-window {
+    width: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 80px;
+    height: min(590px, calc(100dvh - 100px));
+  }
+  #me-chat-toggle { right: 15px; bottom: 15px; }
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  // COMPANY CONFIGURATION
+  const COMPANY = "Modern Energy Limited";
+  const WEBSITE = "https://modernenergyssd.com";
+
+  // Connect a secure backend endpoint here to submit customer leads.
+  // Leave empty until your backend is configured.
+  const LEAD_ENDPOINT = "";
+
+  const windowEl = document.getElementById("me-chat-window");
+  const toggle = document.getElementById("me-chat-toggle");
+  const close = document.getElementById("me-chat-close");
+  const messages = document.getElementById("me-messages");
+  const form = document.getElementById("me-chat-form");
+  const input = document.getElementById("me-chat-input");
+  const quick = document.getElementById("me-quick-actions");
+
+  let lead = {};
+  let leadStep = null;
+
+  toggle.addEventListener("click", () => {
+    windowEl.hidden = !windowEl.hidden;
+    if (!windowEl.hidden) input.focus();
+  });
+
+  close.addEventListener("click", () => {
+    windowEl.hidden = true;
+  });
+
+  function addMessage(text, type) {
+    const div = document.createElement("div");
+    div.className = type === "user"
+      ? "me-user-message"
+      : "me-bot-message";
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.parentElement.scrollTop = messages.parentElement.scrollHeight;
+  }
+
+  function reply(text) {
+    addMessage(text, "bot");
+  }
+
+  function startLead(type) {
+    lead = { inquiryType: type };
+    leadStep = "name";
+    reply("I'd be happy to help you. First, may I have your full name?");
+  }
+
+  async function submitLead() {
+    const summary = {
+      company: COMPANY,
+      website: WEBSITE,
+      ...lead,
+      submittedAt: new Date().toISOString()
+    };
+
+    if (!LEAD_ENDPOINT) {
+      reply("Thank you, " + lead.name + ". Your inquiry details have been collected in this chat, but have not yet been sent to our company. Please contact our verified company channels to complete your request.");
+      lead = {};
+      leadStep = null;
+      return;
+    }
+
+    try {
+      const response = await fetch(LEAD_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(summary)
+      });
+
+      if (!response.ok) throw new Error("Submission failed");
+
+      reply("Thank you, " + lead.name + ". Your inquiry has been submitted successfully. Our team can follow up using your contact details.");
+    } catch (error) {
+      reply("We could not submit your inquiry right now. Please try again later or contact our company through the official website.");
+    }
+
+    lead = {};
+    leadStep = null;
+  }
+
+  function handleLead(value) {
+    const fields = {
+      name: "Please provide your company or organization name, or type N/A.",
+      company: "What is your email address?",
+      email: "What is your telephone or WhatsApp number?",
+      phone: "Which product or service do you need?",
+      product: "What quantity or specifications do you require?",
+      requirements: "Where should the product or service be delivered?"
+    };
+
+    const current = leadStep;
+
+    if (current === "email" &&
+        value.toLowerCase() !== "n/a" &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      reply("Please enter a valid email address, or type N/A.");
+      return;
+    }
+
+    lead[current] = value.trim();
+
+    const sequence = [
+      "name", "company", "email", "phone",
+      "product", "requirements", "location"
+    ];
+
+    if (current === "name") leadStep = "company";
+    else if (current === "company") leadStep = "email";
+    else if (current === "email") leadStep = "phone";
+    else if (current === "phone") leadStep = "product";
+    else if (current === "product") leadStep = "requirements";
+    else if (current === "requirements") leadStep = "location";
+    else {
+      lead.location = value.trim();
+      submitLead();
+      return;
+    }
+
+    if (leadStep === "location") {
+      reply("Where is your delivery or project location?");
+    } else {
+      reply(fields[leadStep]);
+    }
+  }
+
+  function handleAction(action) {
+    quick.style.display = "none";
+
+    switch (action) {
+      case "products":
+        reply("Welcome to our Products Department.\n\nModern Energy Limited offers the following product categories:\n\n1. Electricity poles\n2. Solar street lights\n3. Electrical cables\n4. Transformers\n5. Electrical distribution boxes\n6. Electrical safety equipment\n\nWhich product would you like to know more about?");
+        break;
+
+      case "solar":
+        reply("Welcome to Solar Energy Solutions.\n\nWe can assist with inquiries about solar street lights, panels, batteries, charge controllers, inverters, and solar lighting solutions.\n\nHow many solar lights or what type of solar system are you interested in?");
+        break;
+
+      case "coc":
+        reply("Welcome to our Inspection and Certification Services.\n\nWe can assist with general PVoC and Certificate of Conformity (CoC) inquiries.\n\nCommonly requested documents include:\n\n• Commercial invoice\n• Packing list\n• Product test reports\n• Product photographs\n• Technical specifications\n\nRequirements depend on the product and applicable regulatory scheme. Certification is not guaranteed.");
+        break;
+
+      case "quote":
+        startLead("Quotation Request");
+        break;
+
+      case "human":
+        startLead("Human Customer Support Request");
+        break;
+    }
+  }
+
+  quick.addEventListener("click", event => {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+
+    addMessage(button.textContent.trim(), "user");
+    handleAction(button.dataset.action);
+  });
+
+  function getResponse(text) {
+    const t = text.toLowerCase();
+
+    if (/hello|hi|hey|good morning|good afternoon/.test(t))
+      return "Hello! Welcome to Modern Energy Limited. How can I help you today?";
+
+    if (/product|cable|transformer|pole|distribution box|safety equipment/.test(t))
+      return "Our product categories include electricity poles, solar street lights, electrical cables, transformers, distribution boxes, and electrical safety equipment. Which product are you interested in?";
+
+    if (/solar|panel|battery|inverter|street light/.test(t))
+      return "We can assist with solar energy product inquiries, including solar street lights, solar panels, batteries, and inverters. Please share your project requirements.";
+
+    if (/coc|certificate of conformity|pvoc|conformity|inspection/.test(t))
+      return "Modern Energy Limited handles inquiries relating to inspection and certification support, including applicable PVoC and CoC requirements. Common documents include a commercial invoice, packing list, test reports, and product photographs. Exact requirements must be verified.";
+
+    if (/quotation|quote|price|cost/.test(t)) {
+      startLead("Quotation Request");
+      return null;
+    }
+
+    if (/complaint|problem|damaged|defective|wrong order/.test(t)) {
+      startLead("Customer Complaint");
+      return "I'm sorry to hear about this issue. I'll help collect the information needed by our customer support team.";
+    }
+
+    if (/order|delivery|shipment|tracking/.test(t)) {
+      startLead("Order and Delivery Inquiry");
+      return "I can help register your order or delivery inquiry. Please provide your details.";
+    }
+
+    if (/human|agent|manager|staff|person|representative/.test(t)) {
+      startLead("Human Support Request");
+      return null;
+    }
+
+    if (/contact|website|address/.test(t))
+      return "You can visit our official website at " + WEBSITE + " for verified company contact information.";
+
+    if (/thank/.test(t))
+      return "You're welcome! Thank you for choosing Modern Energy Limited.";
+
+    return "Thank you for your question. I want to ensure you receive accurate information. Could you please clarify your inquiry, or would you like me to register a request for our team?";
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    if (leadStep) {
+      handleLead(text);
+      return;
+    }
+
+    const response = getResponse(text);
+    if (response) reply(response);
+  });
+})();
+</script>
